@@ -71,6 +71,24 @@ export interface OswSpatialjoinBody {
      * @memberof OswSpatialjoinBody
      */
     assignment_method?: OswSpatialjoinBodyAssignmentMethodEnum;
+    /**
+     * `yes` to also save the result as a new Pre-Release OSW dataset in `project_group_id` / `service_id`. `no` (default): the result is only available as a download.
+     * @type {string}
+     * @memberof OswSpatialjoinBody
+     */
+    register_dataset?: OswSpatialjoinBodyRegisterDatasetEnum;
+    /**
+     * The project group that will own the new dataset. Required when `register_dataset` is `yes`.
+     * @type {string}
+     * @memberof OswSpatialjoinBody
+     */
+    project_group_id?: string;
+    /**
+     * The OSW service, in `project_group_id`, to add the new dataset to. Required when `register_dataset` is `yes`.
+     * @type {string}
+     * @memberof OswSpatialjoinBody
+     */
+    service_id?: string;
 }
 
 /**
@@ -103,5 +121,13 @@ export enum OswSpatialjoinBodyAssignmentMethodEnum {
     Default = 'default',
     Exclusive = 'exclusive',
     Shared = 'shared'
+}
+/**
+    * @export
+    * @enum {string}
+    */
+export enum OswSpatialjoinBodyRegisterDatasetEnum {
+    Yes = 'yes',
+    No = 'no'
 }
 

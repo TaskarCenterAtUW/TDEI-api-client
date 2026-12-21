@@ -29,4 +29,32 @@ export interface OswSelfmergeBody {
      * @memberof OswSelfmergeBody
      */
     proximity?: number;
+    /**
+     * `yes` to also save the result as a new Pre-Release OSW dataset in `project_group_id` / `service_id`. `no` (default): the result is only available as a download.
+     * @type {string}
+     * @memberof OswSelfmergeBody
+     */
+    register_dataset?: OswSelfmergeBodyRegisterDatasetEnum;
+    /**
+     * The project group that will own the new dataset. Required when `register_dataset` is `yes`.
+     * @type {string}
+     * @memberof OswSelfmergeBody
+     */
+    project_group_id?: string;
+    /**
+     * The OSW service, in `project_group_id`, to add the new dataset to. Required when `register_dataset` is `yes`.
+     * @type {string}
+     * @memberof OswSelfmergeBody
+     */
+    service_id?: string;
 }
+
+/**
+    * @export
+    * @enum {string}
+    */
+export enum OswSelfmergeBodyRegisterDatasetEnum {
+    Yes = 'yes',
+    No = 'no'
+}
+

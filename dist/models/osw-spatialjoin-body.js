@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.OswSpatialjoinBodyAssignmentMethodEnum = exports.OswSpatialjoinBodySourceDimensionEnum = exports.OswSpatialjoinBodyTargetDimensionEnum = void 0;
+exports.OswSpatialjoinBodyRegisterDatasetEnum = exports.OswSpatialjoinBodyAssignmentMethodEnum = exports.OswSpatialjoinBodySourceDimensionEnum = exports.OswSpatialjoinBodyTargetDimensionEnum = void 0;
 /**
     * @export
     * @enum {string}
@@ -35,3 +35,12 @@ var OswSpatialjoinBodyAssignmentMethodEnum;
     OswSpatialjoinBodyAssignmentMethodEnum["Exclusive"] = "exclusive";
     OswSpatialjoinBodyAssignmentMethodEnum["Shared"] = "shared";
 })(OswSpatialjoinBodyAssignmentMethodEnum = exports.OswSpatialjoinBodyAssignmentMethodEnum || (exports.OswSpatialjoinBodyAssignmentMethodEnum = {}));
+/**
+    * @export
+    * @enum {string}
+    */
+var OswSpatialjoinBodyRegisterDatasetEnum;
+(function (OswSpatialjoinBodyRegisterDatasetEnum) {
+    OswSpatialjoinBodyRegisterDatasetEnum["Yes"] = "yes";
+    OswSpatialjoinBodyRegisterDatasetEnum["No"] = "no";
+})(OswSpatialjoinBodyRegisterDatasetEnum = exports.OswSpatialjoinBodyRegisterDatasetEnum || (exports.OswSpatialjoinBodyRegisterDatasetEnum = {}));
