@@ -42,25 +42,25 @@ export interface OswSpatialjoinBody {
      */
     source_dimension: OswSpatialjoinBodySourceDimensionEnum;
     /**
-     * Condition on which target and source geometry will join. geometry_target & geometry_source are constant variable representing the element geometry. 
+     * PostgreSQL/PostGIS condition that decides which source features match a target feature, for example `ST_DWithin(geometry_target, geometry_source, 5)`. `geometry_target` and `geometry_source` are the two features' geometries. Extension tags must name their side: `target.ext:<key>` or `source.ext:<key>` (for example `source.ext:status = 'active'`). Tag values are text; cast them to compare as numbers (`source.ext:width::numeric > 1.2`). Geometries are in Web Mercator (EPSG:3857), so distances are in its metre units, which are larger than ground metres away from the equator.
      * @type {string}
      * @memberof OswSpatialjoinBody
      */
     join_condition: string;
     /**
-     * Target attribute filters. These can be any valid attributes defined in the OpenSidewalks schema for the entity.
+     * Optional condition on the target features; only those that pass take part. OpenSidewalks tags such as `highway`, `footway`, `surface`, `barrier` or `kerb` are compared as text with `=`, `!=`, `<`, `>`, `<=` or `>=` (for example `highway='footway' AND footway='sidewalk' AND surface='concrete'`). Extension tags are written `ext:<key>` and work with any operator (`ext:surveyed IS NULL`, `ext:zone IN ('A', 'B')`). `geometry_target` can be used too (`ST_Length(geometry_target) > 10`). Combine with `AND`, `OR` and parentheses. Casts (`::numeric`) and OpenSidewalks tags whose name contains a colon (such as `crossing:markings`) are not supported in filters.
      * @type {string}
      * @memberof OswSpatialjoinBody
      */
     join_filter_target?: string;
     /**
-     * Source attribute filters, These can be any valid attributes defined in the OpenSidewalks schema for the entity
+     * Optional condition on the source features; only those that pass take part. Same rules as `join_filter_target`, with `geometry_source` for the geometry (for example `highway='street_lamp'` or `power='pole' AND ext:has_light IN ('yes', 'shared')`).
      * @type {string}
      * @memberof OswSpatialjoinBody
      */
     join_filter_source?: string;
     /**
-     * Agrregate function for attribute. Attribute information to be pulled along from source and attach to target dataset entity. All attribute_name/alias will be prefixed with 'ext:'
+     * What to copy onto each target feature from the source features it matched. Each item is one PostgreSQL aggregate expression followed by `as <name>`; the result is written on the target as `ext:<name>`. Names inside the expression read the source features' tags: OpenSidewalks tags by name (`highway`, `footway`, `surface`, `length`, `name`, `_id`) and extension tags as `ext:<key>`. Tag values are text; cast them for numbers (`MAX(ext:width::numeric)`).  Supported: any aggregate (`count`, `min`, `max`, `avg`, `sum`, `ARRAY_AGG`, `STRING_AGG`, `BOOL_OR`, ...), `DISTINCT`, `ORDER BY` inside the aggregate, `::` casts, arithmetic, `CASE`, array indexing (`(ARRAY_AGG(...))[1]`), and `geometry_target` / `geometry_source` (for example `MIN(ST_Distance(geometry_target, geometry_source))`). A tag is written only when its value is not empty.
      * @type {Array<string>}
      * @memberof OswSpatialjoinBody
      */
