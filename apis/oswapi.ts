@@ -1398,7 +1398,7 @@ export const OSWApiAxiosParamCreator = function (configuration?: Configuration) 
             };
         },
         /**
-         * Calculates the quality metric on a dataset element tags for requested tdei_dataset_id. Tags are the specific attributes or characteristics relevant to the OSW data entity. For example entities like Footway, Crossing, and Sidewalk have tags such as surface, width, incline, and length, indicating attributes like the material, size, slope, and distance. Returns the tag quality metric for the dataset element tags.
+         * Calculates the quality metric on a dataset element tags for requested tdei_dataset_id. Tags are the specific attributes or characteristics relevant to the OSW data entity. For example entities like Footway, Crossing, Sidewalk, CyclePath, Track, Tree, TreeRow, and Wood have tags such as surface, width, incline, length, leaf_cycle, and leaf_type. Entity types must exist in the supported OpenSidewalks schema (0.3 or 0.4) and have identifying fields; Custom* entity types cannot be scored. Returns the tag quality metric for the dataset element tags.
          * @summary Calculates the quality metric on a dataset element tags
          * @param {Blob} file 
          * @param {string} tdei_dataset_id Dataset ID for calculating the quality metrics of element tags.
@@ -2010,7 +2010,7 @@ export const OSWApiFp = function(configuration?: Configuration) {
             };
         },
         /**
-         * Calculates the quality metric on a dataset element tags for requested tdei_dataset_id. Tags are the specific attributes or characteristics relevant to the OSW data entity. For example entities like Footway, Crossing, and Sidewalk have tags such as surface, width, incline, and length, indicating attributes like the material, size, slope, and distance. Returns the tag quality metric for the dataset element tags.
+         * Calculates the quality metric on a dataset element tags for requested tdei_dataset_id. Tags are the specific attributes or characteristics relevant to the OSW data entity. For example entities like Footway, Crossing, Sidewalk, CyclePath, Track, Tree, TreeRow, and Wood have tags such as surface, width, incline, length, leaf_cycle, and leaf_type. Entity types must exist in the supported OpenSidewalks schema (0.3 or 0.4) and have identifying fields; Custom* entity types cannot be scored. Returns the tag quality metric for the dataset element tags.
          * @summary Calculates the quality metric on a dataset element tags
          * @param {Blob} file 
          * @param {string} tdei_dataset_id Dataset ID for calculating the quality metrics of element tags.
@@ -2327,7 +2327,7 @@ export const OSWApiFactory = function (configuration?: Configuration, basePath?:
             return OSWApiFp(configuration).publishOswFile(tdei_dataset_id, options).then((request) => request(axios, basePath));
         },
         /**
-         * Calculates the quality metric on a dataset element tags for requested tdei_dataset_id. Tags are the specific attributes or characteristics relevant to the OSW data entity. For example entities like Footway, Crossing, and Sidewalk have tags such as surface, width, incline, and length, indicating attributes like the material, size, slope, and distance. Returns the tag quality metric for the dataset element tags.
+         * Calculates the quality metric on a dataset element tags for requested tdei_dataset_id. Tags are the specific attributes or characteristics relevant to the OSW data entity. For example entities like Footway, Crossing, Sidewalk, CyclePath, Track, Tree, TreeRow, and Wood have tags such as surface, width, incline, length, leaf_cycle, and leaf_type. Entity types must exist in the supported OpenSidewalks schema (0.3 or 0.4) and have identifying fields; Custom* entity types cannot be scored. Returns the tag quality metric for the dataset element tags.
          * @summary Calculates the quality metric on a dataset element tags
          * @param {Blob} file 
          * @param {string} tdei_dataset_id Dataset ID for calculating the quality metrics of element tags.
@@ -2651,7 +2651,7 @@ export class OSWApi extends BaseAPI {
         return OSWApiFp(this.configuration).publishOswFile(tdei_dataset_id, options).then((request) => request(this.axios, this.basePath));
     }
     /**
-     * Calculates the quality metric on a dataset element tags for requested tdei_dataset_id. Tags are the specific attributes or characteristics relevant to the OSW data entity. For example entities like Footway, Crossing, and Sidewalk have tags such as surface, width, incline, and length, indicating attributes like the material, size, slope, and distance. Returns the tag quality metric for the dataset element tags.
+     * Calculates the quality metric on a dataset element tags for requested tdei_dataset_id. Tags are the specific attributes or characteristics relevant to the OSW data entity. For example entities like Footway, Crossing, Sidewalk, CyclePath, Track, Tree, TreeRow, and Wood have tags such as surface, width, incline, length, leaf_cycle, and leaf_type. Entity types must exist in the supported OpenSidewalks schema (0.3 or 0.4) and have identifying fields; Custom* entity types cannot be scored. Returns the tag quality metric for the dataset element tags.
      * @summary Calculates the quality metric on a dataset element tags
      * @param {Blob} file 
      * @param {string} tdei_dataset_id Dataset ID for calculating the quality metrics of element tags.

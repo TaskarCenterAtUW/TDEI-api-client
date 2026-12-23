@@ -16,7 +16,7 @@
  */
 export interface TagTdeiDatasetIdBody {
     /**
-     * OSW dataset element tag list. Example file format: [tag-quality.json](https://raw.githubusercontent.com/TaskarCenterAtUW/TDEI-osw-datasvc-ts/dev/schema/tag-quality.json). OSW  tag schema definition [osw-tag-definition.json](https://github.com/OpenSidewalks/OpenSidewalks-Schema/blob/Audiom/opensidewalks.schema.json#L5)
+     * OSW dataset element tag list. Example file format: [tag-quality.json](https://raw.githubusercontent.com/TaskarCenterAtUW/TDEI-osw-datasvc-ts/dev/schema/tag-quality.json). OSW tag schema definition: [OpenSidewalks 0.3 schema](https://sidewalks.washington.edu/opensidewalks/0.3/schema.json), [OpenSidewalks 0.4 schema](https://sidewalks.washington.edu/opensidewalks/0.4/schema.json).
      * @type {Blob}
      * @memberof TagTdeiDatasetIdBody
      */
