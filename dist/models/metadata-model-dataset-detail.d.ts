@@ -83,7 +83,7 @@ export interface MetadataModelDatasetDetail {
      */
     dataset_area?: GeoJsonObject;
     /**
-     *
+     * Data-standard schema version for the dataset. For OSW this must be <code>v0.3</code> or <code>v0.4</code> (with the <code>v</code> prefix) on upload, edit-metadata, and clone. Pathways uses <code>v1.0</code>; GTFS-Flex uses <code>v2.0</code>.
      * @type {string}
      * @memberof MetadataModelDatasetDetail
      */
